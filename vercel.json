@@ -8,5 +8,22 @@
       "source": "/darts",
       "destination": "/darts.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/yt",
+      "destination": "https://www.youtube.com/@RandaCzechStudio?sub_confirmation=1",
+      "permanent": false
+    },
+    {
+      "source": "/youtube",
+      "destination": "https://www.youtube.com/@RandaCzechStudio?sub_confirmation=1",
+      "permanent": false
+    },
+    {
+      "source": "/ig",
+      "destination": "https://www.instagram.com/randaczechstudio/",
+      "permanent": false
+    }
   ]
 }
