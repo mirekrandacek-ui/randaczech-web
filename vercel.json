@@ -24,6 +24,16 @@
       "source": "/ig",
       "destination": "https://www.instagram.com/randaczechstudio/",
       "permanent": false
+    },
+    {
+      "source": "/fb",
+      "destination": "https://www.facebook.com/randaczech.apps/",
+      "permanent": false
+    },
+    {
+      "source": "/tt",
+      "destination": "https://www.tiktok.com/@randaczech.studio",
+      "permanent": false
     }
   ]
 }
