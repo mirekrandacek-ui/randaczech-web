@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/zeme-mesto",
+      "destination": "/zeme-mesto.html"
+    },
+    {
+      "source": "/darts",
+      "destination": "/darts.html"
+    }
+  ]
+}
