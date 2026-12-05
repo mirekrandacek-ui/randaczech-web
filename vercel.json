@@ -34,6 +34,11 @@
       "source": "/tt",
       "destination": "https://www.tiktok.com/@randaczech.studio",
       "permanent": false
+    },
+    {
+      "source": "/developer",
+      "destination": "https://play.google.com/store/apps/dev?id=5703485710897214092",
+      "permanent": false
     }
   ]
 }
