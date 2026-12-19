@@ -8,7 +8,7 @@
 <style>
 :root{--p:#ba5bff;--k:#f36de9;--bg:#07030f}
 html{color-scheme:dark}*{box-sizing:border-box;margin:0}
-body{background-color:var(--bg);color:#fff;font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow:hidden;
+body{background-color:var(--bg);color:#fff;font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:hidden;
 background:radial-gradient(60% 50% at 78% 38%,#3a0f7a66,transparent 70%),radial-gradient(80% 30% at 30% -5%,#6a1bd066,transparent 70%),linear-gradient(#0a0418,#07030f) #07030f}
 .wave{position:fixed;left:-10%;right:-10%;top:-4%;height:26%;pointer-events:none;opacity:.85;transform:scaleY(-1)}
 h1{font-size:clamp(24px,5.2vw,76px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.05;background:linear-gradient(90deg,#8a4bff,#d65bff 55%,#f36de9);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #a45bff88)}
@@ -55,65 +55,50 @@ ul{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 30px;margin:36px 
 li{font-size:15px;gap:9px;color:#d4c8ee}li i{font-size:12px}
 footer{padding:18px 0 0;border-top:1px solid #ffffff24;color:#bdafcf;font-size:13px}
 #panel{z-index:5;bottom:50%;max-height:80svh;overflow:auto;visibility:hidden}#panel.open{visibility:visible;transform:translate(-50%,50%)}
-@media(max-width:1080px){main{padding:22px 18px}.apps{gap:12px}article{padding-inline:9px}.stores{gap:7px}.apps .stores{--h:clamp(36px,4vw,40px)}}
+
+/* The available vertical space controls the card scale. The text may wrap freely. */
+main{--u:1px;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh;min-height:100dvh;max-width:1760px;padding:calc(16px + 12*var(--u)) clamp(18px,3vw,60px)}
+main.measuring{min-height:0}
+.logo{width:clamp(54px,calc(54px + 19*var(--u)),9vw)}
+h1{font-size:min(3.6vw,calc(31px + 9*var(--u)))}
+.tag{font-size:min(3.5vw,calc(27px + 10*var(--u)));margin:calc(14px + 20*var(--u)) 0}
+.apps{gap:clamp(12px,1.4vw,25px)}
+article{container-type:inline-size;gap:calc(12px + 10*var(--u));padding:calc(18px + 16*var(--u)) clamp(9px,1vw,20px)}
+.icon{width:min(48cqw,calc(87px + 43*var(--u)))}
+article h2{font-size:clamp(18px,6.35cqw,calc(19px + 4*var(--u)))}
+.apps .stores{--h:min(calc(39px + 6*var(--u)),calc(15.2cqw - 1.6px));min-height:var(--h)}
+.soon{font-size:calc(14px + 1.8*var(--u))}.soon b{font-size:calc(13px + 1.5*var(--u))}
+ul{margin:calc(15px + 14*var(--u)) 0;gap:12px 2vw}
+li{font-size:calc(15px + 1.5*var(--u))}
+footer{padding-top:calc(10px + 6*var(--u))}
 @media(max-width:910px){
-main{max-width:670px;padding:20px 16px}header,.tools{width:100%;justify-content:space-between}.identity{margin:auto}.logo{width:54px}.tools{gap:6px}.lang button{padding:9px 7px}
-.tag{margin:22px 0;font-size:24px}
-.apps{grid-template-columns:1fr}
-article{display:grid;grid-template-columns:86px 1fr;gap:10px 20px;text-align:left;padding:18px 22px;border-radius:20px;background:radial-gradient(ellipse 40% 120% at 0% 50%,color-mix(in srgb,var(--glow) 24%,transparent),transparent),linear-gradient(145deg,#211437,#100b21)}
-.icon{grid-row:span 2;width:100%}article h2{font-size:20px}.apps .stores{justify-content:flex-start;--h:42px}
-ul{display:grid;justify-content:start;gap:12px;margin:26px 6px}footer{justify-content:center;flex-direction:column-reverse}
+ main{max-width:860px;padding:calc(11px + 7*var(--u)) 3vw calc(10px + 6*var(--u) + env(safe-area-inset-bottom,0px))}
+ header,.tools{width:100%;justify-content:space-between;gap:calc(5px + 5*var(--u))}
+ .identity{margin:auto;gap:12px}.logo{width:calc(44px + 13*var(--u))}h1{font-size:min(6.7vw,calc(28px + 5*var(--u)))}
+ .tag{font-size:calc(21px + 4*var(--u));margin:calc(10px + 7*var(--u)) 0}
+ .apps{grid-template-columns:1fr;gap:calc(8px + 5*var(--u))}
+ article{display:grid;grid-template-columns:calc(74px + 18*var(--u)) minmax(0,1fr);gap:calc(6px + 4*var(--u)) 18px;text-align:left;padding:calc(10px + 7*var(--u)) 3vw;border-radius:20px;background:radial-gradient(ellipse 40% 120% at 0% 50%,color-mix(in srgb,var(--glow) 24%,transparent),transparent),linear-gradient(145deg,#211437,#100b21)}
+ .icon{grid-row:span 2;width:100%}article h2{font-size:calc(18px + 2.5*var(--u))}
+ .apps .stores{justify-content:flex-start;--h:min(calc(40px + 5*var(--u)),calc((83vw - 100px)/6.6))}
+ ul{display:grid;justify-content:start;gap:calc(6px + 4*var(--u));margin:calc(12px + 6*var(--u)) 5px}
 }
-@media(max-width:500px){
-main{padding:16px 12px}.identity{gap:11px}.logo{width:46px}h1{font-size:clamp(21px,6.6vw,30px)}button.about{padding:7px 10px;font-size:13px}.lang button{padding:9px 6px;font-size:12px}
-.tag{font-size:21px;margin:17px auto 20px}
-article{grid-template-columns:56px 1fr;padding:13px 12px;gap:11px 14px}
-.icon{grid-row:auto}article h2{font-size:18px}
-.apps .stores{grid-column:1/-1;--h:clamp(34px,11.4vw,46px);justify-content:center;gap:10px;min-height:0}
-.soon{display:flex;gap:10px;align-items:center;justify-content:center;min-height:38px}.stores:has(a) .soon{display:grid;gap:0;min-width:0}
-}
-@media(max-width:375px){.lang button{padding-inline:4px}.tools{justify-content:center}.apps .stores{gap:6px;--h:10.8vw}}
-@media(max-width:500px){
- main{padding-block:12px calc(22px + env(safe-area-inset-bottom,0px))}
- header{gap:9px}
- .tag{margin:12px auto 14px}
- .apps{gap:9px}
- article{grid-template-columns:48px 1fr;padding-block:10px;row-gap:8px}
- .stores .soon{display:grid;gap:0;min-width:0;flex:1}
+@media(max-width:540px){
+ main{padding-inline:max(3vw,env(safe-area-inset-left),env(safe-area-inset-right))}
+ .identity{gap:10px}.logo{width:calc(38px + 10*var(--u))}
+ h1{font-size:min(6.85vw,calc(25px + 3*var(--u)))}
+ .lang{gap:1px}.lang button{font-size:clamp(12px,3.35vw,15px);padding:9px clamp(4px,1.45vw,8px)}
+ button.about{padding:7px 9px;font-size:clamp(13px,3.5vw,15px)}
+ .tag{font-size:calc(18px + 3*var(--u));margin:calc(8px + 6*var(--u)) 0}
+ article{grid-template-columns:calc(40px + 15*var(--u)) minmax(0,1fr);padding:calc(7px + 5*var(--u)) 3vw;gap:calc(5px + 5*var(--u)) 13px}
+ .icon{grid-row:auto}article h2{font-size:calc(16px + 2.3*var(--u))}
+ .apps .stores{grid-column:1/-1;--h:min(calc(40px + 6*var(--u)),calc(15.2cqw - 1.6px));justify-content:center;gap:9px}
+ .stores .soon{min-width:0;flex:1}
  .stores .soon+.soon{border-left:1px solid #ffffff30}
- ul{margin:16px 6px 12px;gap:8px}
- footer{padding-top:8px;gap:9px}
- li{font-size:14px;line-height:1.28}
+ li{font-size:calc(14px + 1.5*var(--u));line-height:1.28}
+ footer{font-size:clamp(11px,3.1vw,14px);gap:4px;padding-top:calc(6px + 4*var(--u))}
+ .socials{gap:4px}.socials a{width:clamp(32px,9.7vw,44px);height:clamp(35px,10vw,44px);border-radius:10px}.socials svg{width:69%;height:69%}
 }
-@media(max-width:500px) and (max-height:690px){
- .logo{width:38px}
- .tag{font-size:18px;margin-block:9px}
- article{grid-template-columns:42px 1fr;padding-block:8px;row-gap:6px}
- article h2{font-size:16px}
- ul{margin-block:14px;gap:6px}
-}
-@media(max-width:500px){
- main{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
- footer{flex-direction:row;justify-content:space-between;font-size:12px;gap:4px}
- .socials{gap:5px}
- .socials a{width:36px;height:36px;border-radius:10px}
- .socials svg{width:24px;height:24px}
-}
-@media(max-width:500px) and (max-height:760px){
- article{padding-block:8px;row-gap:6px;grid-template-columns:44px 1fr}
- article h2{font-size:17px}
- .tag{font-size:19px;margin-block:10px}
- ul{gap:6px;margin-block:13px 10px}
-}
-@media(max-width:355px){
- footer{font-size:11px}
- .socials a{width:32px;height:34px}
- .socials{gap:3px}
-}
-@media(min-width:501px) and (max-width:910px){
- footer{flex-direction:row;justify-content:space-between}
- ul{margin-block:18px;gap:9px}
-}
+@media(max-width:355px){.lang button{padding-inline:3px}.tools{justify-content:center}}
 </style><link rel="stylesheet" href="/stores.css"></head><body>
 <svg class="wave" viewBox="0 0 1200 300" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#5a1bd0" stop-opacity="0"/><stop offset=".5" stop-color="#b95bff"/><stop offset="1" stop-color="#5a1bd0" stop-opacity="0"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-width="2"><path d="M0 240C300 140 500 300 800 190S1100 120 1200 150"/><path d="M0 270C320 190 520 310 820 220S1100 170 1200 200" opacity=".6"/><path d="M0 210C300 100 520 270 800 160S1100 90 1200 120" opacity=".4"/></g></svg>
 <main><header><div class="identity"><div class="logo"><img src="assets/web/studio-logo.webp" alt=""></div><h1>RandaCzech Studio</h1></div><div class="tools"><button class="about" id="ab" data-t="about"></button><div class="lang" id="lang"></div></div></header>
@@ -128,15 +113,37 @@ article{grid-template-columns:56px 1fr;padding:13px 12px;gap:11px 14px}
 <div id="panel"><h2 data-t="about"></h2><p data-t="aboutText"></p></div>
 <script>
 const T={
-en:{soon:"Coming soon",zm:"Stop: Categories Word Game",ds:"Darts Scoreboard: DartScorePro",tag:"Smart apps for everyday life",b1:"Custom Android & iOS apps",b2:"Clean and simple design",b3:"Intuitive user experience",b4:"Making everyday life easier and more fun",gp:"Get it on Google Play",as:"Get it on App Store",about:"About me",aboutText:"I'm an enthusiastic beginner developer who enjoys building apps. I want to make people's everyday life more fun, and I build everything on a user-friendly approach."},
-cs:{soon:"Již brzy",zm:"Země Město",ds:"Počítadlo šipek: DartScore Pro",tag:"Chytré aplikace pro každý den",b1:"Aplikace na míru pro Android a iOS",b2:"Čistý a jednoduchý design",b3:"Intuitivní ovládání",b4:"Každodenní život snazší a zábavnější",gp:"Stáhnout na Google Play",as:"Stáhnout z App Store",about:"O mně",aboutText:"Jsem nadšený začínající vývojář a vývoj aplikací mě baví. Chci lidem zpříjemnit a zpestřit každodenní život a všechno stavím na uživatelsky přívětivém přístupu."},
-de:{soon:"Demnächst",zm:"Stadt Land Fluss: Wortspiel",ds:"Dartzähler: DartScore Pro",tag:"Smarte Apps für den Alltag",b1:"Individuelle Android- & iOS-Apps",b2:"Klares, einfaches Design",b3:"Intuitive Bedienung",b4:"Den Alltag leichter und unterhaltsamer machen",gp:"Jetzt bei Google Play",as:"Jetzt im App Store",about:"Über mich",aboutText:"Ich bin ein begeisterter Einsteiger in der App-Entwicklung und baue gern Apps. Ich möchte den Alltag der Menschen unterhaltsamer machen und setze dabei auf Benutzerfreundlichkeit."},
-es:{soon:"Próximamente",zm:"Basta: Juego de Categorías",ds:"Dardos: marcador DartScore Pro",tag:"Apps inteligentes para el día a día",b1:"Apps a medida para Android e iOS",b2:"Diseño limpio y sencillo",b3:"Experiencia de usuario intuitiva",b4:"Hacer la vida diaria más fácil y divertida",gp:"Disponible en Google Play",as:"Disponible en App Store",about:"Sobre mí",aboutText:"Soy un desarrollador principiante y entusiasta al que le encanta crear apps. Quiero hacer la vida diaria de las personas más divertida y baso todo en un enfoque fácil de usar."},
-pl:{soon:"Już wkrótce",zm:"Państwa Miasta: Gra słowna",ds:"Dart Score Pro: Darts App",tag:"Inteligentne aplikacje na co dzień",b1:"Aplikacje na Androida i iOS na zamówienie",b2:"Czysty i prosty design",b3:"Intuicyjna obsługa",b4:"Codzienne życie łatwiejsze i fajniejsze",gp:"Pobierz z Google Play",as:"Pobierz z App Store",about:"O mnie",aboutText:"Jestem zapalonym początkującym programistą i lubię tworzyć aplikacje. Chcę uprzyjemnić ludziom codzienne życie, a wszystko opieram na przyjaznym dla użytkownika podejściu."},
-ru:{soon:"Скоро",zm:"Страны и города: Словесная игра",ds:"Дартс счётчик: DartScore Pro",tag:"Умные приложения на каждый день",b1:"Приложения для Android и iOS на заказ",b2:"Чистый и простой дизайн",b3:"Интуитивный интерфейс",b4:"Делаем повседневную жизнь проще и веселее",gp:"Доступно в Google Play",as:"Доступно в App Store",about:"Обо мне",aboutText:"Я увлечённый начинающий разработчик, мне нравится создавать приложения. Хочу сделать повседневную жизнь людей веселее, а в основе всего — удобство для пользователя."},
-fr:{soon:"Bientôt",zm:"Petit Bac : Jeu de mots",ds:"Compteur de fléchettes : DartScore Pro",tag:"Des applis futées au quotidien",b1:"Applis Android et iOS sur mesure",b2:"Un design épuré et simple",b3:"Une utilisation intuitive",b4:"Un quotidien plus simple et plus ludique",gp:"Télécharger sur Google Play",as:"Télécharger sur l’App Store",about:"À propos",aboutText:"Je suis un développeur débutant passionné par la création d’applications. Je souhaite rendre le quotidien des gens plus agréable et plus amusant, en privilégiant la simplicité d’utilisation."}};
+en:{soon:"Coming soon",zm:"Stop: Categories Word Game",ds:"Darts Scoreboard: DartScorePro",tag:"Smart apps for everyday life",b1:"Custom Android & iOS apps",b2:"Clean and simple design",b3:"Intuitive user experience",b4:"Making everyday life easier and more fun",gp:"Get it on Google Play",as:"Get it on App Store",about:"About me",aboutText:"I’m Mirek. I make apps and games in my spare time because I love making people smile. Whether you’re taking a break, having fun with friends or trying to beat your best score, I hope my games bring a little more joy to your day."},
+cs:{soon:"Již brzy",zm:"Země Město",ds:"Počítadlo šipek: DartScore Pro",tag:"Chytré aplikace pro každý den",b1:"Aplikace na míru pro Android a iOS",b2:"Čistý a jednoduchý design",b3:"Intuitivní ovládání",b4:"Každodenní život snazší a zábavnější",gp:"Stáhnout na Google Play",as:"Stáhnout z App Store",about:"O mně",aboutText:"Jsem Mirek a ve svém volném čase tvořím aplikace a hry, protože mě baví dělat lidem radost. Ať už si chcete na chvíli odpočinout, pobavit se s přáteli nebo překonat vlastní rekord, přeji si, abyste si díky mým hrám užívali každý den o trochu víc."},
+de:{soon:"Demnächst",zm:"Stadt Land Fluss: Wortspiel",ds:"Dartzähler: DartScore Pro",tag:"Smarte Apps für den Alltag",b1:"Individuelle Android- & iOS-Apps",b2:"Klares, einfaches Design",b3:"Intuitive Bedienung",b4:"Den Alltag leichter und unterhaltsamer machen",gp:"Jetzt bei Google Play",as:"Jetzt im App Store",about:"Über mich",aboutText:"Ich bin Mirek und entwickle in meiner Freizeit Apps und Spiele, weil ich anderen gerne eine Freude mache. Ob ihr kurz abschalten, mit Freunden Spaß haben oder euren eigenen Rekord knacken wollt – ich hoffe, dass euch meine Spiele jeden Tag ein bisschen mehr Freude bringen."},
+es:{soon:"Próximamente",zm:"Basta: Juego de Categorías",ds:"Dardos: marcador DartScore Pro",tag:"Apps inteligentes para el día a día",b1:"Apps a medida para Android e iOS",b2:"Diseño limpio y sencillo",b3:"Experiencia de usuario intuitiva",b4:"Hacer la vida diaria más fácil y divertida",gp:"Disponible en Google Play",as:"Disponible en App Store",about:"Sobre mí",aboutText:"Soy Mirek y en mi tiempo libre creo aplicaciones y juegos porque me encanta hacer sonreír a la gente. Ya sea para desconectar un rato, divertirte con amigos o superar tu propio récord, espero que mis juegos te ayuden a disfrutar un poco más de cada día."},
+pl:{soon:"Już wkrótce",zm:"Państwa Miasta: Gra słowna",ds:"Dart Score Pro: Darts App",tag:"Inteligentne aplikacje na co dzień",b1:"Aplikacje na Androida i iOS na zamówienie",b2:"Czysty i prosty design",b3:"Intuicyjna obsługa",b4:"Codzienne życie łatwiejsze i fajniejsze",gp:"Pobierz z Google Play",as:"Pobierz z App Store",about:"O mnie",aboutText:"Mam na imię Mirek. W wolnym czasie tworzę aplikacje i gry, bo lubię sprawiać ludziom radość. Niezależnie od tego, czy chcesz chwilę odpocząć, pobawić się ze znajomymi czy pobić własny rekord, mam nadzieję, że dzięki moim grom każdy dzień będzie trochę przyjemniejszy."},
+ru:{soon:"Скоро",zm:"Страны и города: Словесная игра",ds:"Дартс счётчик: DartScore Pro",tag:"Умные приложения на каждый день",b1:"Приложения для Android и iOS на заказ",b2:"Чистый и простой дизайн",b3:"Интуитивный интерфейс",b4:"Делаем повседневную жизнь проще и веселее",gp:"Доступно в Google Play",as:"Доступно в App Store",about:"Обо мне",aboutText:"Меня зовут Мирек. В свободное время я создаю приложения и игры, потому что люблю радовать людей. Хотите немного отдохнуть, повеселиться с друзьями или побить собственный рекорд? Надеюсь, мои игры подарят вам чуть больше радости каждый день."},
+fr:{soon:"Bientôt",zm:"Petit Bac : Jeu de mots",ds:"Compteur de fléchettes : DartScore Pro",tag:"Des applis futées au quotidien",b1:"Applis Android et iOS sur mesure",b2:"Un design épuré et simple",b3:"Une utilisation intuitive",b4:"Un quotidien plus simple et plus ludique",gp:"Télécharger sur Google Play",as:"Télécharger sur l’App Store",about:"À propos",aboutText:"Je m’appelle Mirek. Je crée des applications et des jeux pendant mon temps libre parce que j’aime faire sourire les gens. Que vous ayez envie de faire une pause, de vous amuser entre amis ou de battre votre propre record, j’espère que mes jeux apporteront un peu plus de joie à votre quotidien."}};
 const L=[["en","EN"],["cs","CZ"],["de","DE"],["es","ES"],["pl","PL"],["ru","RU"],["fr","FR"]],box=document.getElementById("lang");
-function set(l,remember=false){document.documentElement.lang=l;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);
+const main=document.querySelector('main');
+let pending;
+function fit(){
+ cancelAnimationFrame(pending);
+ pending=requestAnimationFrame(()=>{
+  main.style.removeProperty('--u');
+  const available=window.innerHeight;
+  main.classList.add('measuring');
+  let low=0,high=innerWidth<=540?1.95:3.5;
+  for(let i=0;i<8;i++){
+   const mid=(low+high)/2;
+   main.style.setProperty('--u',mid+'px');
+   if(main.getBoundingClientRect().height<=available) low=mid;
+   else high=mid;
+  }
+  main.style.setProperty('--u',low+'px');
+  main.classList.remove('measuring');
+ });
+}
+window.addEventListener('resize',fit);
+window.visualViewport?.addEventListener('resize',fit);
+document.fonts.ready.then(fit);
+function set(l,remember=false){fit();document.documentElement.lang=l;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);
 document.querySelectorAll('[data-store]').forEach(img=>{
  const key=img.dataset.store;
  img.src='/assets/stores/'+key+'-'+l+(key==='as'?'.svg':'.png');
