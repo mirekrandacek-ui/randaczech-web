@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support - RandaCzech Studio</title>
+<meta name="description" content="Contact support for the apps by RandaCzech Studio: report a bug or send feedback.">
+<meta name="theme-color" content="#07030f">
+<link rel="icon" type="image/png" href="../assets/brand/profile-icon.png">
+<style>
+html{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#0a0418,#07030f) #07030f;color:#efe9ff;font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.6}
+main{max-width:640px;margin:auto;padding:32px 20px 64px}
+h1{font-size:clamp(26px,5vw,38px);margin:0 0 6px;background:linear-gradient(90deg,#8a4bff,#d65bff 55%,#f36de9);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{font-size:16px}a{color:#d9a8ff}.small{color:#9b8bc4;font-size:14px}
+label{display:block;margin:18px 0 6px;font-weight:600;color:#e6b8ff}
+input,textarea,select{width:100%;padding:12px 14px;font:inherit;color:#efe9ff;background:#ffffff0f;border:1px solid #b97bff77;border-radius:12px}
+input[type=file]{padding:10px}
+textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #d65bff;outline-offset:1px}
+button{margin-top:22px;width:100%;padding:14px;font:inherit;font-weight:700;color:#fff;border:0;border-radius:999px;background:linear-gradient(90deg,#8a4bff,#d65bff);cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#msg{margin-top:16px;padding:12px 14px;border-radius:12px;display:none}
+#msg.ok{display:block;background:#1d5c3a55;border:1px solid #4ade80}
+#msg.err{display:block;background:#7a1f3555;border:1px solid #ff6b8b}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+</style>
+</head><body><main>
+<h1 data-i="title">Game Support</h1>
+<p data-i="intro">Found a bug or have an idea? Tell us and we will get back to you by email.</p>
+<form id="f" novalidate>
+<label for="email" data-i="lEmail">Your email</label>
+<input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+<label for="app" data-i="lApp">Game</label>
+<select id="app" name="Game">
+<option>Block Crumble: Puzzle</option>
+<option>Zem&#283; M&#283;sto</option>
+<option>DartScore Pro</option>
+</select>
+<label for="msgtext" data-i="lMsg">What went wrong?</label>
+<textarea id="msgtext" name="message" required maxlength="4000" data-p="pMsg" placeholder="Describe the problem or your idea."></textarea>
+<label for="file" data-i="lFile">Screenshot (optional)</label>
+<input id="file" name="attachment" type="file" accept="image/*">
+<p class="small" data-i="fileNote">One image, up to 5 MB.</p>
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="_subject" value="Support form - RandaCzech Studio">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<button id="btn" type="submit" data-i="send">Submit</button>
+<div id="msg" role="status"></div>
+</form>
+<p class="small" data-i="priv">We use your email only to reply to you. Your message is forwarded to us by the form service Formsubmit. See the <a href="../privacy/#support">Privacy Policy</a>.</p>
+</main>
+<script>
+var T={
+en:{title:"Game Support",intro:"Found a bug or have an idea? Tell us and we will get back to you by email.",lEmail:"Your email",lApp:"Game",lMsg:"What went wrong?",pMsg:"Describe the problem or your idea.",lFile:"Screenshot (optional)",fileNote:"One image, up to 5 MB.",send:"Submit",sending:"Sending...",ok:"Thank you! Your message was sent. We will reply by email.",bad:"Please enter a valid email and a message.",big:"The image is larger than 5 MB.",fail:"Sending failed. Please try again later.",priv:"We use your email only to reply to you. Your message is forwarded to us by the form service Formsubmit. See the <a href=\"../privacy/#support\">Privacy Policy</a>."},
+cs:{title:"Podpora hry",intro:"Našli jste chybu nebo máte nápad? Napište nám a odpovíme vám e-mailem.",lEmail:"Váš e-mail",lApp:"Hra",lMsg:"Co se stalo?",pMsg:"Popište problém nebo nápad.",lFile:"Snímek obrazovky (nepovinné)",fileNote:"Jeden obrázek, nejvýše 5 MB.",send:"Odeslat",sending:"Odesílám...",ok:"Děkujeme! Zpráva byla odeslána. Odpovíme vám e-mailem.",bad:"Zadejte platný e-mail a zprávu.",big:"Obrázek je větší než 5 MB.",fail:"Odeslání se nepovedlo. Zkuste to prosím později.",priv:"E-mail používáme jen pro odpověď. Zpráva se k nám přeposílá přes formulářovou službu Formsubmit. Viz <a href=\"../privacy/#support\">Zásady ochrany soukromí</a>."}
+};
+var L=(navigator.language||"en").slice(0,2)==="cs"?"cs":"en",S=T[L];
+document.documentElement.lang=L;
+document.querySelectorAll("[data-i]").forEach(function(e){e.innerHTML=S[e.dataset.i]});
+document.querySelectorAll("[data-p]").forEach(function(e){e.placeholder=S[e.dataset.p]});
+var f=document.getElementById("f"),m=document.getElementById("msg"),b=document.getElementById("btn");
+function show(c,t){m.className=c;m.textContent=t}
+f.addEventListener("submit",function(ev){
+ev.preventDefault();
+var em=f.email.value.trim(),tx=f.message.value.trim(),fl=f.attachment.files[0];
+if(!/^\S+@\S+\.\S+$/.test(em)||!tx){show("err",S.bad);return}
+if(fl&&fl.size>5*1024*1024){show("err",S.big);return}
+var d=new FormData(f);if(!fl)d.delete("attachment");
+d.append("Language",L);
+b.disabled=true;b.textContent=S.sending;m.className="";
+fetch("https://formsubmit.co/ajax/randaczechstudio@gmail.com",{method:"POST",body:d,headers:{Accept:"application/json"}})
+.then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+.then(function(x){if(x.ok&&String(x.j.success)==="true"){show("ok",S.ok);f.reset()}else{show("err",S.fail)}})
+.catch(function(){show("err",S.fail)})
+.then(function(){b.disabled=false;b.textContent=S.send});
+});
+</script>
+</body></html>
