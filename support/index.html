@@ -26,7 +26,7 @@ button:disabled{opacity:.6;cursor:wait}
 </head><body><main>
 <h1 data-i="title">Game Support</h1>
 <p data-i="intro">Found a bug or have an idea? Tell us and we will get back to you by email.</p>
-<form id="f" novalidate>
+<form id="f" method="POST" enctype="multipart/form-data" action="https://formsubmit.co/randaczechstudio@gmail.com" novalidate>
 <label for="email" data-i="lEmail">Your email</label>
 <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
 <label for="app" data-i="lApp">Game</label>
@@ -44,6 +44,8 @@ button:disabled{opacity:.6;cursor:wait}
 <input type="hidden" name="_subject" value="Support form - RandaCzech Studio">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://randaczech.com/support/?sent=1">
+<input type="hidden" name="Language" id="lang" value="en">
 <button id="btn" type="submit" data-i="send">Submit</button>
 <div id="msg" role="status"></div>
 </form>
@@ -60,19 +62,13 @@ document.querySelectorAll("[data-i]").forEach(function(e){e.innerHTML=S[e.datase
 document.querySelectorAll("[data-p]").forEach(function(e){e.placeholder=S[e.dataset.p]});
 var f=document.getElementById("f"),m=document.getElementById("msg"),b=document.getElementById("btn");
 function show(c,t){m.className=c;m.textContent=t}
+document.getElementById("lang").value=L;
+if(/[?&]sent=1/.test(location.search)){show("ok",S.ok);history.replaceState(null,"",location.pathname)}
 f.addEventListener("submit",function(ev){
-ev.preventDefault();
 var em=f.email.value.trim(),tx=f.message.value.trim(),fl=f.attachment.files[0];
-if(!/^\S+@\S+\.\S+$/.test(em)||!tx){show("err",S.bad);return}
-if(fl&&fl.size>5*1024*1024){show("err",S.big);return}
-var d=new FormData(f);if(!fl)d.delete("attachment");
-d.append("Language",L);
+if(!/^\S+@\S+\.\S+$/.test(em)||!tx){ev.preventDefault();show("err",S.bad);return}
+if(fl&&fl.size>5*1024*1024){ev.preventDefault();show("err",S.big);return}
 b.disabled=true;b.textContent=S.sending;m.className="";
-fetch("https://formsubmit.co/ajax/randaczechstudio@gmail.com",{method:"POST",body:d,headers:{Accept:"application/json"}})
-.then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
-.then(function(x){if(x.ok&&String(x.j.success)==="true"){show("ok",S.ok);f.reset()}else{show("err",S.fail)}})
-.catch(function(){show("err",S.fail)})
-.then(function(){b.disabled=false;b.textContent=S.send});
 });
 </script>
 </body></html>
