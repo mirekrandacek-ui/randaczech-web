@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support - RandaCzech Studio</title>
+<meta name="description" content="Contact support for the apps by RandaCzech Studio: report a bug or send feedback.">
+<meta name="theme-color" content="#07030f">
+<link rel="icon" type="image/png" href="../assets/brand/profile-icon.png">
+<style>
+html{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#0a0418,#07030f) #07030f;color:#efe9ff;font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.6}
+main{max-width:640px;margin:auto;padding:32px 20px 64px}
+h1{font-size:clamp(26px,5vw,38px);margin:0 0 6px;background:linear-gradient(90deg,#8a4bff,#d65bff 55%,#f36de9);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{font-size:16px}a{color:#d9a8ff}.small{color:#9b8bc4;font-size:14px}
+label{display:block;margin:18px 0 6px;font-weight:600;color:#e6b8ff}
+input,textarea,select{width:100%;padding:12px 14px;font:inherit;color:#efe9ff;background:#ffffff0f;border:1px solid #b97bff77;border-radius:12px}
+input[type=file]{padding:10px}
+textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid #d65bff;outline-offset:1px}
+button{margin-top:22px;width:100%;padding:14px;font:inherit;font-weight:700;color:#fff;border:0;border-radius:999px;background:linear-gradient(90deg,#8a4bff,#d65bff);cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+#msg{margin-top:16px;padding:12px 14px;border-radius:12px;display:none}
+#msg.ok{display:block;background:#1d5c3a55;border:1px solid #4ade80}
+#msg.err{display:block;background:#7a1f3555;border:1px solid #ff6b8b}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+#msg.ok{background:#123d2e;color:#b1ffcf;padding:22px;font-size:19px;font-weight:650;line-height:1.55}
+#msg.pending{display:block;color:#f6eeff;background:#2c2046;border:1px solid #aa81ef}
+#btn:disabled{opacity:1}
+#btn:disabled::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid #ffffff70;border-top-color:white;border-radius:50%;margin-right:10px;vertical-align:-2px;animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#btn:disabled::before{animation:none}}
+[hidden]{display:none!important}
+</style>
+</head><body><main>
+<h1 data-i="title">Game Support</h1>
+<p data-i="intro">Found a bug or have an idea? Tell us and we will get back to you by email.</p>
+<form id="f" method="POST" enctype="multipart/form-data" action="https://QUEUE-PROJECT.supabase.co/functions/v1/studio-support" novalidate>
+<label for="email" data-i="lEmail">Your email</label>
+<input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+<label for="app" data-i="lApp">Game</label>
+<select id="app" name="Game">
+<option>Block Crumble: Puzzle</option>
+<option>Zem&#283; M&#283;sto</option>
+<option>DartScore Pro</option>
+</select>
+<label for="msgtext" data-i="lMsg">What went wrong?</label>
+<textarea id="msgtext" name="message" required maxlength="4000" data-p="pMsg" placeholder="Describe the problem or your idea."></textarea>
+<label for="file" data-i="lFile">Screenshot (optional)</label>
+<input id="file" name="attachment" type="file" accept="image/*">
+<p class="small" data-i="fileNote">One image, up to 5 MB.</p>
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="Language" id="lang" value="en">
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAHJfZRboDLcZm87O" data-action="support" data-size="flexible" data-appearance="interaction-only"></div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<button id="btn" type="submit" data-i="send">Submit</button>
+<div id="msg" role="status"></div>
+</form>
+<p class="small" data-i="priv">We use your email only to reply to you. Supabase queues your message for delivery via Google. See the <a href="../privacy/#support">Privacy Policy</a>.</p>
+</main>
+<script>
+var T={
+en:{title:"Game Support",intro:"Found a bug or have an idea? Tell us and we will get back to you by email.",lEmail:"Your email",lApp:"Game",lMsg:"What went wrong?",pMsg:"Describe the problem or your idea.",lFile:"Screenshot (optional)",fileNote:"One image, up to 5 MB.",send:"Submit",sending:"Sending...",ok:"Thank you! Your message was sent. We will reply by email.",bad:"Please enter a valid email and a message.",big:"The image is larger than 5 MB.",fail:"Sending failed. Please try again later.",priv:"We use your email only to reply to you. Supabase queues your message for delivery via Google. See the <a href=\"../privacy/#support\">Privacy Policy</a>."},
+cs:{title:"Podpora hry",intro:"Našli jste chybu nebo máte nápad? Napište nám a odpovíme vám e-mailem.",lEmail:"Váš e-mail",lApp:"Hra",lMsg:"Co se stalo?",pMsg:"Popište problém nebo nápad.",lFile:"Snímek obrazovky (nepovinné)",fileNote:"Jeden obrázek, nejvýše 5 MB.",send:"Odeslat",sending:"Odesílám...",ok:"Děkujeme! Zpráva byla odeslána. Odpovíme vám e-mailem.",bad:"Zadejte platný e-mail a zprávu.",big:"Obrázek je větší než 5 MB.",fail:"Odeslání se nepovedlo. Zkuste to prosím později.",priv:"E-mail používáme jen pro odpověď. Zprávu uložíme do fronty v Supabase a doručíme přes Google. Viz <a href=\"../privacy/#support\">Zásady ochrany soukromí</a>."}
+};
+var L=(navigator.language||"en").slice(0,2)==="cs"?"cs":"en",S=T[L];
+S.priv += L==="cs"?" Proti spamu používáme Cloudflare Turnstile.":" We use Cloudflare Turnstile to prevent spam.";
+document.documentElement.lang=L;
+document.querySelectorAll("[data-i]").forEach(function(e){e.innerHTML=S[e.dataset.i]});
+document.querySelectorAll("[data-p]").forEach(function(e){e.placeholder=S[e.dataset.p]});
+var f=document.getElementById("f"),m=document.getElementById("msg"),b=document.getElementById("btn");
+function show(c,t){
+ m.className=c;m.textContent=t;
+ m.scrollIntoView({block:"nearest"});
+}
+function unlock(){
+ b.disabled=false;b.textContent=S.send;
+ if(window.turnstile)window.turnstile.reset();
+}
+window.addEventListener("pageshow",function(e){
+ if(e.persisted&&b.disabled){unlock();show("err",L==="cs"?"Stav odeslání není známý. Zprávu neposílejte znovu bez kontroly.":"Delivery status unknown. Check before resending.")}
+});
+document.getElementById("lang").value=L;
+function accepted(){
+ f.before(m);f.hidden=true;
+ document.querySelector('[data-i="intro"]').hidden=true;
+ document.querySelector('[data-i="priv"]').hidden=true;
+ show("ok",L==="cs"?"✓ Děkujeme! Zprávu jsme přijali.":"✓ Thank you! We received your message.");
+ const again=document.createElement("a");
+ again.href="/support/";again.textContent=L==="cs"?"Napsat další zprávu":"Send another message";
+ again.style.cssText="display:inline-block;margin-top:24px";m.after(again);
+ history.replaceState(null,"",location.pathname);
+ window.scrollTo(0,0);
+}
+let job=crypto.randomUUID();
+f.addEventListener("input",()=>{job=crypto.randomUUID()});
+f.addEventListener("submit",async function(ev){
+ev.preventDefault();
+if(b.disabled)return;
+var em=f.email.value.trim(),tx=f.message.value.trim(),fl=f.attachment.files[0];
+if(!/^\S+@\S+\.\S+$/.test(em)||!tx){ev.preventDefault();show("err",S.bad);return}
+if(fl&&fl.size>5*1024*1024){ev.preventDefault();show("err",S.big);return}
+const data=new FormData(f);
+data.set("job",job);
+const warning=L==="cs"?"Ověření není dokončené. Počkejte chvíli a zkuste to znovu. Pokud problém trvá, obnovte stránku.":"Verification incomplete. Try again shortly or reload the page.";
+if(!data.get("cf-turnstile-response")){show("err",warning);return}
+b.disabled=true;b.textContent=S.sending;
+show("pending",L==="cs"?"Odesílám zprávu. Počkejte prosím na potvrzení a nezavírejte stránku.":"Sending your message. Please keep this page open until you see confirmation.");
+let submitted=false;
+try{
+ const response=await fetch(f.action,{method:"POST",body:data,signal:AbortSignal.timeout(20000)});
+ const result=await response.json();
+ if(response.status===202&&result.ok){submitted=true;accepted()}
+ else show("err",response.status===403?warning:S.fail);
+}catch(e){show("err",S.fail)}
+finally{if(!submitted)unlock()}
+});
+</script>
+</body></html>
