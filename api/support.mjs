@@ -29,11 +29,14 @@ export default {
       for (const [k,v] of Object.entries({email,message,Game:game,Language:field('Language')==='cs'?'cs':'en',
           _subject:'Support form - RandaCzech Studio',_template:'table',_captcha:'false',_next:next})) body.set(k,v);
       if (file?.size) body.set('attachment',file,'screenshot.'+file.type.split('/')[1]);
-      const sent=await fetch('https://formsubmit.co/randaczechstudio@gmail.com',{
+      const sent=await fetch('https://formsubmit.co/ajax/randaczechstudio@gmail.com',{
         method:'POST',body,redirect:'manual',signal:AbortSignal.timeout(20000),
-        headers:{Origin:'https://randaczech.com',Referer:'https://randaczech.com/support/'}
+        headers:{Accept:'application/json',Origin:'https://randaczech.com',Referer:'https://randaczech.com/support/'}
       });
-      return reply([302,303].includes(sent.status) && sent.headers.get('location')===next ? 200 : 502);
-    } catch { return reply(502); }
+      const receipt=await sent.json().catch(()=>null);
+      const accepted=sent.ok && (receipt?.success===true || receipt?.success==='true');
+      if(!accepted) console.warn('Support delivery rejected',sent.status,receipt?'json':'non-json');
+      return reply(accepted?200:502);
+    } catch (e) { console.warn('Support service unavailable',e.name); return reply(502); }
   }
 };
