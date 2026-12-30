@@ -65,19 +65,6 @@ var f=document.getElementById("f"),m=document.getElementById("msg"),b=document.g
 function show(c,t){m.className=c;m.textContent=t}
 document.getElementById("lang").value=L;
 if(/[?&]sent=1/.test(location.search)){show("ok",S.ok);history.replaceState(null,"",location.pathname)}
-async function smaller(file){
- const img=await createImageBitmap(file);
- try {
-  const c=document.createElement("canvas"),ratio=Math.min(1,2400/Math.max(img.width,img.height));
-  c.width=Math.max(1,Math.round(img.width*ratio));c.height=Math.max(1,Math.round(img.height*ratio));
-  const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
-  for(const q of [.9,.75,.55]){
-   const blob=await new Promise(resolve=>c.toBlob(resolve,"image/jpeg",q));
-   if(blob&&blob.size<=4194304)return blob;
-  }
-  throw Error("image");
- } finally {img.close()}
-}
 f.addEventListener("submit",async function(ev){
 ev.preventDefault();
 if(b.disabled)return;
@@ -85,13 +72,25 @@ var em=f.email.value.trim(),tx=f.message.value.trim(),fl=f.attachment.files[0];
 if(!/^\S+@\S+\.\S+$/.test(em)||!tx){ev.preventDefault();show("err",S.bad);return}
 if(fl&&fl.size>5*1024*1024){ev.preventDefault();show("err",S.big);return}
 const data=new FormData(f);
+data.delete("attachment");
 const warning=L==="cs"?"Ověření není dokončené. Počkejte chvíli a zkuste to znovu. Pokud problém trvá, obnovte stránku.":"Verification incomplete. Try again shortly or reload the page.";
 if(!data.get("cf-turnstile-response")){show("err",warning);return}
 b.disabled=true;b.textContent=S.sending;m.className="";
 try{
- if(fl&&fl.size>4194304)data.set("attachment",await smaller(fl),"screenshot.jpg");
  const response=await fetch(f.action,{method:"POST",body:data});
- if(response.ok&&(await response.json()).ok){f.reset();show("ok",S.ok)}
+ const result=await response.json();
+ if(response.ok&&result.ok&&/^[a-f0-9]{32}$/.test(result.formId)){
+   const out=document.createElement("form");
+   out.method="POST";out.enctype="multipart/form-data";
+   out.action="https://formsubmit.co/"+result.formId;
+   const fields={email:em,message:tx,Game:data.get("Game"),Language:L,_honey:"",
+     _subject:"Support form - RandaCzech Studio",_template:"table",_captcha:"false",_next:"https://randaczech.com/support/?sent=1"};
+   for(const [name,value] of Object.entries(fields)){
+     const input=document.createElement("input");input.type="hidden";input.name=name;input.value=value;out.append(input);
+   }
+   if(fl){const image=f.attachment.cloneNode();image.files=f.attachment.files;image.hidden=true;out.append(image)}
+   document.body.append(out);out.submit();out.remove();
+ }
  else show("err",response.status===403?warning:S.fail);
 }catch(e){show("err",S.fail)}
 finally{b.disabled=false;b.textContent=S.send;if(window.turnstile)window.turnstile.reset()}
