@@ -22,6 +22,13 @@ button:disabled{opacity:.6;cursor:wait}
 #msg.ok{display:block;background:#1d5c3a55;border:1px solid #4ade80}
 #msg.err{display:block;background:#7a1f3555;border:1px solid #ff6b8b}
 .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+#msg.ok{background:#123d2e;color:#b1ffcf;padding:22px;font-size:19px;font-weight:650;line-height:1.55}
+#msg.pending{display:block;color:#f6eeff;background:#2c2046;border:1px solid #aa81ef}
+#btn:disabled{opacity:1}
+#btn:disabled::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid #ffffff70;border-top-color:white;border-radius:50%;margin-right:10px;vertical-align:-2px;animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#btn:disabled::before{animation:none}}
+[hidden]{display:none!important}
 </style>
 </head><body><main>
 <h1 data-i="title">Game Support</h1>
@@ -60,9 +67,29 @@ document.documentElement.lang=L;
 document.querySelectorAll("[data-i]").forEach(function(e){e.innerHTML=S[e.dataset.i]});
 document.querySelectorAll("[data-p]").forEach(function(e){e.placeholder=S[e.dataset.p]});
 var f=document.getElementById("f"),m=document.getElementById("msg"),b=document.getElementById("btn");
-function show(c,t){m.className=c;m.textContent=t}
+function show(c,t){
+ m.className=c;m.textContent=t;
+ m.scrollIntoView({block:"nearest"});
+}
+function unlock(){
+ b.disabled=false;b.textContent=S.send;
+ if(window.turnstile)window.turnstile.reset();
+}
+window.addEventListener("pageshow",function(e){
+ if(e.persisted&&b.disabled){unlock();show("err",L==="cs"?"Stav odeslání není známý. Zprávu neposílejte znovu bez kontroly.":"Delivery status unknown. Check before resending.")}
+});
 document.getElementById("lang").value=L;
-if(/[?&]sent=1/.test(location.search)){show("ok",S.ok);history.replaceState(null,"",location.pathname)}
+if(new URLSearchParams(location.search).get("sent")==="1"){
+ f.before(m);f.hidden=true;
+ document.querySelector('[data-i="intro"]').hidden=true;
+ document.querySelector('[data-i="priv"]').hidden=true;
+ show("ok","✓ "+S.ok);
+ const again=document.createElement("a");
+ again.href="/support/";again.textContent=L==="cs"?"Napsat další zprávu":"Send another message";
+ again.style.cssText="display:inline-block;margin-top:24px";m.after(again);
+ history.replaceState(null,"",location.pathname);
+ window.scrollTo(0,0);
+}
 f.addEventListener("submit",async function(ev){
 ev.preventDefault();
 if(b.disabled)return;
@@ -73,9 +100,11 @@ const data=new FormData(f);
 data.delete("attachment");
 const warning=L==="cs"?"Ověření není dokončené. Počkejte chvíli a zkuste to znovu. Pokud problém trvá, obnovte stránku.":"Verification incomplete. Try again shortly or reload the page.";
 if(!data.get("cf-turnstile-response")){show("err",warning);return}
-b.disabled=true;b.textContent=S.sending;m.className="";
+b.disabled=true;b.textContent=S.sending;
+show("pending",L==="cs"?"Odesílám zprávu. Počkejte prosím na potvrzení a nezavírejte stránku.":"Sending your message. Please keep this page open until you see confirmation.");
+let submitted=false;
 try{
- const response=await fetch(f.action,{method:"POST",body:data});
+ const response=await fetch(f.action,{method:"POST",body:data,signal:AbortSignal.timeout(20000)});
  const result=await response.json();
  if(response.ok&&result.ok&&/^[a-f0-9]{32}$/.test(result.formId)){
    const out=document.createElement("form");
@@ -87,11 +116,11 @@ try{
      const input=document.createElement("input");input.type="hidden";input.name=name;input.value=value;out.append(input);
    }
    if(fl){const image=f.attachment.cloneNode();image.files=f.attachment.files;image.hidden=true;out.append(image)}
-   document.body.append(out);out.submit();out.remove();
+   document.body.append(out);out.submit();submitted=true;
  }
  else show("err",response.status===403?warning:S.fail);
 }catch(e){show("err",S.fail)}
-finally{b.disabled=false;b.textContent=S.send;if(window.turnstile)window.turnstile.reset()}
+finally{if(!submitted)unlock()}
 });
 </script>
 </body></html>
