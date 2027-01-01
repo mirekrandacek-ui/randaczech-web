@@ -23,7 +23,7 @@ nav a:hover{background:#ffffff22}
 </style>
 </head><body><main>
 <h1>Privacy Policy</h1>
-<p class="small">RandaCzech Studio &middot; Last updated: 27 December 2026</p>
+<p class="small">RandaCzech Studio &middot; Last updated: 1 January 2027</p>
 
 <p>This policy covers the mobile apps published by RandaCzech Studio. The first part applies to all of our apps. Below it, each app has its own section describing the data it uses, the services involved and the purchases it offers. Where an app section is more specific than the general part, the app section applies.</p>
 
@@ -41,7 +41,7 @@ nav a:hover{background:#ffffff22}
 <h2 id="general">Who we are</h2>
 <p>RandaCzech Studio is an app developer based in the Czech Republic and is responsible for the personal data we process through our apps. Contact: <a href="mailto:randaczechstudio@gmail.com">randaczechstudio@gmail.com</a>.</p>
 
-<h2 id="controller">Data controller (Správce údajů)</h2>
+<h2 id="controller">Data controller</h2>
 <p>The controller of personal data processed through our apps is <strong>Miroslav Randáček</strong>, developer, trading as RandaCzech Studio.</p>
 <p>Address: Nad mlýnem 153, 10400 Praha, Czechia<br>Email: <a href="mailto:randaczechstudio@gmail.com">randaczechstudio@gmail.com</a></p>
 <p>You do not need to create an email-and-password account to use our apps. We do not sell your personal data.</p>
@@ -134,22 +134,37 @@ nav a:hover{background:#ffffff22}
 
 <section class="app" id="block-crumble">
 <h2>Block Crumble: Puzzle Game</h2>
-<p>A block puzzle game for Android.</p>
+<p>A block puzzle game for Android and for iPhone and iPad. You can play without creating an account.</p>
 
 <h3>Stored on your device</h3>
-<p>The current game, scores, statistics, coins, themes, settings, ad timing information and the "Remove ads" status are stored on your device. We do not operate an online database for this game.</p>
+<p>The current game, scores, statistics, coins, themes, settings, ad timing information, the "Remove ads" status and a random player identifier are stored on your device. Removing the app removes the local copy (device backups may restore it); it does not delete data already sent to the world leaderboard.</p>
+
+<h3>World leaderboard (Supabase)</h3>
+<p>The game has a world leaderboard stored in our online database hosted by <a href="https://supabase.com/privacy">Supabase</a>. When you have a best score and the device is online, the game sends the following automatically when it starts, after a finished game and when you open the leaderboard:</p>
+<ul>
+<li>a random player identifier created by the app (not derived from your hardware or advertising ID);</li>
+<li>your player name: your Google Play Games or Game Center name if you are signed in there, otherwise a made-up name such as "Player1234";</li>
+<li>the country set in your device's region settings (not your location);</li>
+<li>your best score and your rank in the game;</li>
+<li>on Android, the web address of your Google Play Games profile picture, if you are signed in and have one.</li>
+</ul>
+<p>Other players can see your name, picture, country flag, rank and score. Supabase also processes technical data such as your IP address to deliver the service. We use this data only to run the leaderboard. It is kept until you ask us to delete it. To do so, email <a href="mailto:randaczechstudio@gmail.com">randaczechstudio@gmail.com</a> with the name, score and country shown in the leaderboard (see <a href="#rights">Your rights</a>).</p>
+
+<h3>Google Play Games and Game Center (optional)</h3>
+<p>Signing in to Google Play Games (Android) or Game Center (iPhone and iPad) is optional. If you are signed in, your profile name is used in the leaderboard as described above. Google or Apple processes your profile under its own privacy policy.</p>
 
 <h3>Advertising</h3>
-<p>The game shows ads through Google AdMob, which may use the mediation partners <a href="https://www.facebook.com/privacy/policy/">Meta Audience Network</a>, <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> and <a href="https://liftoff.io/privacy-policy/">Liftoff Monetize</a>. Consent is requested through Google UMP where required.</p>
+<p>The game shows ads through Google AdMob, which may use the mediation partners <a href="https://www.facebook.com/privacy/policy/">Meta Audience Network</a>, <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity Ads</a> and <a href="https://liftoff.io/privacy-policy/">Liftoff Monetize (Vungle)</a>. Consent is requested through Google UMP where required. On iPhone and iPad, Apple's App Tracking Transparency prompt follows the consent form. You can refuse tracking and still play. "Remove ads" removes banners and automatic full-screen ads; videos you choose to watch for a reward remain available.</p>
 
-<h3>Meta App Events</h3>
-<p>The game includes the Meta (Facebook) SDK to count installs from our advertising campaigns on Meta platforms. Where the GDPR applies, app events are enabled only if you consent to storing and accessing information on your device; elsewhere they may be enabled without a separate consent form. When enabled, Meta may receive app events, the advertising ID, other identifiers and device information.</p>
+<h3>Analytics (Google Analytics for Firebase)</h3>
+<p>From version 1.7 the game includes Google Analytics for Firebase. It is switched off by default. Where consent is required, it is switched on only if you allow storing and accessing information on your device in the consent form; elsewhere it is on. If the consent status cannot be determined, it stays off. If you withdraw consent using the privacy options button in Settings, collection is switched off.</p>
+<p>When it is on, it processes an app-instance identifier, app opens and sessions, device and app information, approximate location derived from the IP address, in-app purchase events (product and price) and, where available, the advertising ID. We also record these game events: a finished game (score and whether it was a new best), an item bought for coins (item and price in coins) and a reward video watched to the end (where it was offered). We do not send your player name or leaderboard identifier to it. We use it to understand how the game is played and to improve it. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
 
-<h3>Google Play Games (optional)</h3>
-<p>Where the world leaderboard is available, you can sign in with Google Play Games. Google then processes your player profile, and your best score is submitted to the leaderboard, where it may be visible to others together with your Play Games name. Signing in is optional.</p>
+<h3>Meta (Facebook) SDK</h3>
+<p>The game contains the Meta SDK for measuring installs from our advertising campaigns, but this measurement is not active in the current version.</p>
 
 <h3>Purchases</h3>
-<p>Where offered, "Remove ads" is a one-time purchase processed by Google Play. The app checks the purchase status with Google Play and lets you restore it.</p>
+<p>"Remove ads" is a one-time purchase processed by Google Play on Android or by the Apple App Store on iPhone and iPad. The app checks the purchase status with the store and lets you restore it. We do not operate a server that stores your purchase history.</p>
 </section>
 
 <h2 id="retention">How long data is kept</h2>
@@ -157,7 +172,7 @@ nav a:hover{background:#ffffff22}
 
 <h2 id="rights">Your rights</h2>
 <p>Depending on the law that applies to you, you can ask for access to your personal data, its correction or deletion, restriction of processing or data portability, object to certain processing, and withdraw your consent at any time. Withdrawing consent does not affect processing carried out before the withdrawal.</p>
-<p>To make a request, email <a href="mailto:randaczechstudio@gmail.com">randaczechstudio@gmail.com</a> and tell us which app it concerns. For Zem&#283; M&#283;sto, include the room code and player name if you know them, so we can find the data. We may need further details to verify the request. Please do not send passwords, payment details or access tokens.</p>
+<p>To make a request, email <a href="mailto:randaczechstudio@gmail.com">randaczechstudio@gmail.com</a> and tell us which app it concerns. For Zem&#283; M&#283;sto, include the room code and player name if you know them, so we can find the data. For Block Crumble, include the name, score and country shown in the leaderboard. We may need further details to verify the request. Please do not send passwords, payment details or access tokens.</p>
 <p>You also have the right to complain to a data protection authority. In the Czech Republic this is the <a href="https://uoou.gov.cz/">Office for Personal Data Protection</a>.</p>
 
 <h2 id="children">Children</h2>
